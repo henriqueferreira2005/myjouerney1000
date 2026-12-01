@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyJourney – Encontre o seu momento de paz</title>
+  <meta name="description" content="Ferramenta gratuita com diário emocional, respiração guiada, lições sobre ansiedade e sons relaxantes. Um passo de cada vez, no seu ritmo." />
+  <meta name="theme-color" content="#0a0f24" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --text: #f4f7ff;
+      --text-muted: #aab4cf;
+      --night: #0a0f24;
+      --night-2: #171a3b;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --mint: #4fd1a8;
+      --mint-hover: #66e0ba;
+      --moon: #f7d684;
+      --header-h: 76px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--night);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== CENÁRIO ===== */
+    .scene {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* Se quiser usar sua foto: troque por url('assets/fundo.jpg') no primeiro layer */
+      background:
+        linear-gradient(180deg,
+          #0b1030 0%,
+          #1a1740 22%,
+          #3a2554 40%,
+          #8a3f4a 56%,
+          #a24b45 62%,
+          #3a2342 70%,
+          #121631 82%,
+          #0a0f24 100%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0 0 45% 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 17% 48%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 26% 14%, #fff, transparent),
+        radial-gradient(1px 1px at 34% 36%, #fff, transparent),
+        radial-gradient(2px 2px at 41% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 49% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 58% 18%, #fff, transparent),
+        radial-gradient(1px 1px at 66% 44%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 74% 12%, #fff, transparent),
+        radial-gradient(1px 1px at 82% 34%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 12% 62%, #fff, transparent),
+        radial-gradient(1px 1px at 72% 62%, #fff, transparent);
+      opacity: 0.85;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    .stars.far {
+      background-image:
+        radial-gradient(1px 1px at 4% 38%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 22% 28%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 31% 8%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 45% 52%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 54% 6%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 63% 26%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 78% 54%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 87% 8%, #dfe6ff, transparent),
+        radial-gradient(1px 1px at 98% 30%, #dfe6ff, transparent);
+      animation-duration: 9s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to   { opacity: 0.95; }
+    }
+
+    /* Paisagem: lua, montanhas e o caminhante, tudo alinhado no mesmo desenho */
+    .landscape {
+      position: absolute;
+      left: 50%;
+      bottom: 31%;
+      transform: translateX(-50%);
+      width: min(780px, 92vw, 100vh);
+      pointer-events: none;
+    }
+
+    .landscape svg { display: block; width: 100%; height: auto; overflow: visible; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 98%); mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 98%); }
+
+    .mist {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(10,15,36,0) 0%, rgba(10,15,36,0.88) 42%, var(--night) 100%);
+      pointer-events: none;
+    }
+
+    /* ===== CABEÇALHO ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 clamp(20px, 5vw, 64px);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    header.scrolled, header.open {
+      background: rgba(10, 15, 36, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand svg { width: 24px; height: 24px; fill: var(--moon); filter: drop-shadow(0 0 8px rgba(247,214,132,0.55)); }
+
+    nav { display: flex; gap: 6px; }
+
+    nav a {
+      position: relative;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    nav a.active { color: #fff; background: rgba(255,255,255,0.1); }
+
+    .actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
+
+    .nav-login {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-login:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+
+    .menu-btn {
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text);
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .menu-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .menu-btn .x { display: none; }
+    header.open .menu-btn .bars { display: none; }
+    header.open .menu-btn .x { display: block; }
+
+    /* ===== HERO ===== */
+    main {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: calc(var(--header-h) + 24px) 24px clamp(84px, 12vh, 118px);
+      min-height: 600px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+      font-size: clamp(2.7rem, 5.8vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      max-width: 720px;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #c4cce3;
+      max-width: 460px;
+      margin-bottom: 30px;
+      text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+
+    .btn-primary {
+      min-width: min(380px, 100%);
+      background: linear-gradient(180deg, var(--mint-hover), var(--mint));
+      color: #0b2a24;
+      border: none;
+      padding: 19px 40px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 6px rgba(79, 209, 168, 0.16), 0 10px 36px rgba(79, 209, 168, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 8px rgba(79, 209, 168, 0.2), 0 14px 44px rgba(79, 209, 168, 0.5);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .login-hint {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #c4cce3;
+    }
+
+    .login-hint a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Entrada do hero: um único momento, na abertura da página */
+    .hero > * { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero > :nth-child(2) { animation-delay: 0.12s; }
+    .hero > :nth-child(3) { animation-delay: 0.24s; }
+    .hero > :nth-child(4) { animation-delay: 0.34s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .scroll-cue:hover { color: #fff; }
+    .scroll-cue svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 2.4s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    /* ===== ATALHOS (cartões) ===== */
+    .quick { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+    .qcard {
+      position: absolute;
+      pointer-events: auto;
+      width: 166px;
+      padding: 22px 14px 18px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .qcard:hover { transform: translateY(-5px); background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.3); }
+
+    .qcard svg {
+      display: block;
+      margin: 0 auto 10px;
+      width: 30px;
+      height: 30px;
+      stroke: #c9d1ea;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .fc-1 { left: 5.5%;  bottom: 17%; }
+    .fc-2 { left: 14.7%; bottom: 5%;  }
+    .fc-3 { right: 5.5%; bottom: 17%; }
+    .fc-4 { right: 14.7%; bottom: 5%; }
+
+    /* ===== SEÇÕES ===== */
+    .in { max-width: 1000px; margin: 0 auto; }
+    h2.serif, .serif h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+
+    /* Um dia no MyJourney: o céu muda do amanhecer à noite enquanto você desce */
+    .day { padding: 100px clamp(20px, 5vw, 64px) 110px; background: linear-gradient(180deg, #0a0f24 0%, #232e66 15%, #3a4a82 36%, #313769 58%, #1b1a45 80%, #0a0f24 100%); }
+    .day h2 { max-width: 620px; }
+    .day .intro { margin-top: 16px; max-width: 480px; color: #d5dcf1; line-height: 1.65; }
+
+    .trail { --p: 1; list-style: none; position: relative; margin-top: 64px; padding-left: 60px; }
+    .trail::before { content: ""; position: absolute; left: 11px; top: 30px; bottom: 30px; border-left: 2px dashed rgba(247,214,132,0.4); }
+    .trail::after  { content: ""; position: absolute; left: 11px; top: 30px; width: 2px; height: calc((100% - 60px) * var(--p)); background: linear-gradient(180deg, var(--moon), #ffd1a0); box-shadow: 0 0 12px rgba(247,214,132,0.6); border-radius: 2px; }
+
+    .stop { position: relative; padding-bottom: 28px; }
+    .stop:last-child { padding-bottom: 0; }
+    .stop::before { content: ""; position: absolute; left: -60px; top: 30px; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 24px var(--c); border: 4px solid rgba(10,15,36,0.35); background-clip: padding-box; transition: opacity 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; }
+
+    .stop-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: rgba(10, 15, 36, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.5s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .stop-card:hover { border-color: rgba(255,255,255,0.25); background: rgba(10, 15, 36, 0.5); }
+
+    .js .stop:not(.seen) .stop-card { opacity: 0.5; }
+    .js .stop:not(.seen)::before { opacity: 0.4; box-shadow: none; transform: scale(0.8); }
+
+    .stop-text { flex: 1 1 320px; min-width: 0; }
+
+    .ico { float: right; width: 38px; height: 38px; margin: 0 0 8px 16px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.07); stroke: var(--c); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    .when { font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--moon); font-size: 1.1rem; margin-bottom: 6px; }
+    .stop h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .stop p { color: #d8dff2; line-height: 1.65; max-width: 520px; }
+
+    .breath { position: relative; width: 200px; aspect-ratio: 1; flex: none; display: grid; place-items: center; margin: 0 auto; }
+    .breath::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(255,255,255,0.3); }
+    .orb { width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8cf0cf, var(--mint) 65%, #2f9c7c); box-shadow: 0 0 50px rgba(79,209,168,0.45); animation: inhale 19s ease-in-out infinite; }
+    @keyframes inhale { 0% { transform: scale(0.55); } 21% { transform: scale(1.55); } 58% { transform: scale(1.55); } 100% { transform: scale(0.55); } }
+    .breath-label { position: absolute; font-weight: 700; font-size: 1rem; color: #0b2a24; }
+
+    .sec { background: var(--night); padding: 96px clamp(20px, 5vw, 64px); }
+
+    .why { position: relative; overflow: hidden; }
+    .why::before { content: ""; position: absolute; right: -120px; top: -40px; width: 460px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(247,214,132,0.12), transparent 68%); pointer-events: none; }
+    .big { position: relative; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.35; max-width: 820px; text-wrap: pretty; }
+    .big b { font-weight: 600; color: var(--moon); }
+    .why .lead { position: relative; margin-top: 28px; max-width: 560px; color: var(--text-muted); line-height: 1.7; padding-left: 20px; border-left: 2px solid rgba(79,209,168,0.6); }
+
+    .priv { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+    .priv-list > div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--glass-border); }
+    .priv-list > div:last-child { border-bottom: 1px solid var(--glass-border); }
+    .priv-list dt { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
+    .priv-list dt svg { flex: none; width: 20px; height: 20px; stroke: var(--mint); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .priv-list dd { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+    .care { margin-top: 56px; padding: 26px 28px; border-radius: 20px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 3px solid var(--moon); max-width: 720px; color: var(--text-muted); line-height: 1.7; }
+    .care strong { color: var(--text); }
+    .care-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .care-actions a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease; }
+    .care-actions .call { background: var(--moon); color: #2a2208; }
+    .care-actions .call:hover { background: #ffe29b; }
+    .care-actions .chat { color: var(--text); border: 1px solid rgba(255,255,255,0.4); }
+    .care-actions .chat:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .care-actions svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .end { position: relative; background: var(--night); text-align: center; padding: 110px 24px 200px; overflow: hidden; }
+    .end h2 { margin-bottom: 14px; }
+    .end p { color: var(--text-muted); margin-bottom: 30px; }
+    .end .btn-primary { position: relative; z-index: 1; }
+    .end svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 170px; }
+
+    footer { background: var(--night-2); text-align: center; padding: 8px 20px 36px; font-size: 0.85rem; color: rgba(244,247,255,0.65); line-height: 1.7; }
+    footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; }
+    footer a { color: rgba(244,247,255,0.85); text-decoration: none; }
+    footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 1100px) {
+      .qcard { width: 140px; font-size: 0.88rem; }
+      .fc-2 { left: 11%; }
+      .fc-4 { right: 11%; }
+    }
+
+    @media (max-width: 900px) {
+      :root { --header-h: 68px; }
+      header { grid-template-columns: 1fr auto; }
+      .menu-btn { display: grid; }
+      nav {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 20px 20px;
+        background: rgba(10, 15, 36, 0.97);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        display: none;
+      }
+      header.open nav { display: flex; }
+      nav a { padding: 14px 16px; font-size: 1.02rem; }
+
+      .landscape { bottom: auto; top: calc(var(--header-h) + 6px); width: min(600px, 100vw); }
+      main { padding-bottom: 28px; min-height: 520px; }
+      .scroll-cue { display: none; }
+
+      /* Os atalhos viram uma grade logo abaixo do botão */
+      .quick {
+        position: relative;
+        inset: auto;
+        z-index: 5;
+        pointer-events: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 0 20px 36px;
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .qcard { position: static; width: auto; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; font-size: 0.92rem; }
+      .qcard svg { margin: 0; width: 24px; height: 24px; flex: none; }
+    }
+
+    @media (max-width: 760px) {
+      .priv { grid-template-columns: 1fr; gap: 28px; }
+      .priv-list > div { grid-template-columns: 1fr; gap: 6px; }
+      .trail { padding-left: 46px; }
+      .stop::before { left: -46px; }
+      .trail::before, .trail::after { left: 4px; }
+      .stop-card { padding: 22px 20px; }
+      .breath { width: 170px; }
+      .sec, .day { padding-top: 64px; padding-bottom: 64px; }
+      .end { padding-bottom: 150px; }
+    }
+
+    @media (max-width: 420px) {
+      .nav-login { padding: 10px 20px; }
+      .brand { font-size: 1.3rem; }
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .stars, .orb, .hero > *, .scroll-cue svg { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header id="topo">
+    <a href="#" class="brand" aria-label="MyJourney, voltar ao início">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      MyJourney
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#sons">Ambiente Sonoro</a>
+      <a href="#privacidade">Privacidade</a>
+    </nav>
+    <div class="actions">
+      <button class="nav-login" onclick="irParaLogin()">Entrar</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="scene">
+    <div class="stars"></div>
+    <div class="stars far"></div>
+
+    <!-- Paisagem: lua, montanhas e o caminhante no topo, com a trilha descendo -->
+    <div class="landscape" aria-hidden="true">
+      <svg viewBox="0 -210 920 570" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a3560"/>
+            <stop offset="1" stop-color="#1a1a3d"/>
+          </linearGradient>
+          <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a4470"/>
+            <stop offset="1" stop-color="#1c1b40"/>
+          </linearGradient>
+          <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a2750"/>
+            <stop offset="1" stop-color="#161638"/>
+          </linearGradient>
+          <radialGradient id="moonGlow">
+            <stop offset="0" stop-color="#f7d684" stop-opacity="0.38"/>
+            <stop offset="0.45" stop-color="#f7d684" stop-opacity="0.14"/>
+            <stop offset="1" stop-color="#f7d684" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonFill" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#fff0b8"/>
+            <stop offset="0.6" stop-color="#f7d684"/>
+            <stop offset="1" stop-color="#e9b95b"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="395" cy="-118" r="190" fill="url(#moonGlow)"/>
+        <circle cx="395" cy="-118" r="50" fill="url(#moonFill)"/>
+
+        <polygon points="0,360 215,28 430,360" fill="url(#m1)"/>
+        <polygon points="215,360 330,160 440,360" fill="url(#m3)"/>
+        <polygon points="390,360 600,10 830,360" fill="url(#m2)"/>
+        <polygon points="610,360 700,150 760,360" fill="url(#m3)" opacity="0.85"/>
+
+        <!-- Luz da lua nos picos -->
+        <polygon points="215,28 190,66 205,60 218,72 230,58 240,66" fill="#f7d684" opacity="0.14"/>
+        <polygon points="600,10 570,60 588,52 603,68 618,54 633,60" fill="#f7d684" opacity="0.2"/>
+
+        <!-- Trilha descendo do pico -->
+        <path d="M600 16 C 586 80, 540 112, 560 172 S 472 262, 500 360" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+        <!-- Caminhante no pico -->
+        <g transform="translate(583.5 -44) scale(.75)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 5px rgba(255,255,255,0.5))">
+          <circle cx="22" cy="10" r="8"/>
+          <line x1="22" y1="18" x2="22" y2="44"/>
+          <polyline points="4,32 22,24 40,32"/>
+          <polyline points="22,44 12,72"/>
+          <polyline points="22,44 32,72"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mist"></div>
+
+    <main>
+      <div class="hero">
+        <h1>Encontre o seu momento de paz</h1>
+        <p class="subtitle">Respire, observe e avance no seu ritmo — um passo de cada vez.</p>
+        <button class="btn-primary" onclick="irParaLogin()">Começar Sua Jornada</button>
+        <p class="login-hint">Já tem conta? <a onclick="irParaLogin()" role="link" tabindex="0" onkeydown="if(event.key==='Enter')irParaLogin()">Entrar</a></p>
+      </div>
+    </main>
+
+    <!-- Atalhos para cada recurso -->
+    <div class="quick">
+      <a class="qcard fc-1" href="#diario">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h4M3 7h2M3 11h2M3 15h2"/></svg>
+        Diário Pessoal
+      </a>
+      <a class="qcard fc-2" href="#gad7">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        Acompanhamento
+      </a>
+      <a class="qcard fc-3" href="#respiracao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>
+        Respiração
+      </a>
+      <a class="qcard fc-4" href="#sons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+        Sons Relaxantes
+      </a>
+    </div>
+
+    <a class="scroll-cue" href="#recursos">
+      Ver como funciona
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+
+  <section class="day" id="recursos">
+    <div class="in">
+      <h2 class="serif">Um dia com o MyJourney</h2>
+      <p class="intro">Pausas curtas, do amanhecer à hora de dormir. Cada ferramenta aparece quando você mais precisa dela.</p>
+      <ol class="trail" id="trail">
+        <li class="stop" id="diario" style="--c:#f6c967">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h4M3 7h2M3 11h2M3 15h2"/></svg>
+              <div class="when">De manhã</div>
+              <h3>Diário emocional</h3>
+              <p>Um lembrete diário convida você a registrar humor, nível de ansiedade, gatilho, pensamentos, estratégia e notas.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="respiracao" style="--c:#fff1bd">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>
+              <div class="when">No meio do dia</div>
+              <h3>Respiração 4-7-8</h3>
+              <p>Um exercício de 60 segundos com círculo animado. O app conta quantos você já fez. Acompanhe o círculo ao lado: inspire por 4, segure por 7 e solte por 8.</p>
+            </div>
+            <div class="breath" aria-hidden="true"><div class="orb"></div><span class="breath-label" id="fase">Inspire</span></div>
+          </div>
+        </li>
+        <li class="stop" id="licoes" style="--c:#f0a07a">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 015.5 3H20v15H5.5A1.5 1.5 0 004 19.5z"/><path d="M4 19.5A1.5 1.5 0 005.5 21H20v-3"/></svg>
+              <div class="when">À tarde</div>
+              <h3>Lições sobre ansiedade</h3>
+              <p>6 lições com 67 páginas de conteúdo. O app guarda a última página lida e mostra o seu progresso.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="gad7" style="--c:#ffd1a0">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+              <div class="when">Uma vez por semana</div>
+              <h3>Check-in GAD-7</h3>
+              <p>7 perguntas para acompanhar a sua ansiedade, com classificação do resultado e gráfico de evolução.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="sons" style="--c:#9db4ff">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+              <div class="when">À noite</div>
+              <h3>Ambiente sonoro</h3>
+              <p>Natureza, chuva, mar, foco, meditação e noite, com timer programável para desacelerar antes de dormir.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="crise" style="--c:#4fd1a8">
+          <div class="stop-card">
+            <div class="stop-text">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+              <div class="when">A qualquer hora</div>
+              <h3>Apoio em momentos de crise</h3>
+              <p>Botão de emergência com acesso ao CVV (188) e ao chat online, além de frases de acolhimento.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec why">
+    <div class="in">
+      <p class="big">Segundo a OMS, cerca de <b>9,3%</b> dos brasileiros convivem com transtornos de ansiedade. Uma sessão de terapia particular custa de R$ 150 a R$ 400, e o atendimento público não chega a todos.</p>
+      <p class="lead">O MyJourney é uma ferramenta gratuita para quem tem a rotina corrida e precisa de uma pausa: adultos com ansiedade leve a moderada, jovens adultos e profissionais sobrecarregados.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="privacidade" style="padding-top:0">
+    <div class="in">
+      <div class="priv">
+        <h2 class="serif">Seus registros são só seus</h2>
+        <dl class="priv-list">
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>Acesso</dt>
+            <dd>Entre com e-mail e senha, ou com a sua conta Google.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Seus dados</dt>
+            <dd>Regras de acesso fazem com que cada pessoa veja apenas os próprios registros.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Estatísticas</dt>
+            <dd>Os números gerais usam apenas dados agregados.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>LGPD</dt>
+            <dd>O projeto foi pensado de acordo com a Lei Geral de Proteção de Dados.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="care">
+        <strong>O MyJourney complementa, e não substitui, o cuidado profissional.</strong>
+        Se você estiver em sofrimento, ligue para o CVV no <strong>188</strong> ou converse pelo chat em cvv.org.br/chat.
+        <div class="care-actions">
+          <a class="call" href="tel:188">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            Ligar para o CVV (188)
+          </a>
+          <a class="chat" href="https://cvv.org.br/chat/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            Abrir o chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2 class="serif">Sua jornada, seu tempo.</h2>
+    <p>Crie sua conta e comece com uma respiração.</p>
+    <button class="btn-primary" onclick="irParaLogin()">Começar Sua Jornada</button>
+    <svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,170 170,60 340,170" fill="#171a3b"/>
+      <polygon points="230,170 500,20 780,170" fill="#1d2049"/>
+      <polygon points="640,170 840,80 1000,170" fill="#171a3b"/>
+      <rect x="0" y="168" width="1000" height="2" fill="#171a3b"/>
+    </svg>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="#recursos">Recursos</a>
+      <a href="#sons">Ambiente Sonoro</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+    MyJourney © 2026 — Cuide da sua mente, um dia de cada vez.<br />
+    Em crise? Ligue para o CVV: <a href="tel:188"><strong>188</strong></a>
+  </footer>
+
+  <script>
+    function irParaLogin() {
+      window.location.href = '/app.html';
+    }
+
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var header = document.getElementById('topo');
+      var btn = document.getElementById('menuBtn');
+      var navLinks = document.querySelectorAll('nav a');
+
+      /* Cabeçalho: ganha fundo ao rolar */
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
+
+      /* Menu no celular */
+      function setMenu(open) {
+        header.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      }
+      btn.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+      navLinks.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+      /* Item do menu que corresponde à parte da página em que você está */
+      var spy = [
+        ['#sons', document.getElementById('sons')],
+        ['#privacidade', document.getElementById('privacidade')],
+        ['#recursos', document.getElementById('recursos')]
+      ];
+      function spyNav() {
+        var line = window.innerHeight * 0.4, current = null;
+        for (var i = 0; i < spy.length; i++) {
+          var r = spy[i][1].getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) { current = spy[i][0]; break; }
+        }
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === current); });
+      }
+
+      /* Trilha do dia: a linha acende conforme você desce */
+      var trail = document.getElementById('trail');
+      function trailProgress() {
+        var r = trail.getBoundingClientRect();
+        var p = (window.innerHeight * 0.6 - r.top - 30) / Math.max(1, r.height - 60);
+        trail.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
+      }
+
+      var ticking = false;
+      function onFrame() {
+        onScroll(); spyNav(); trailProgress();
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
+      }, { passive: true });
+      window.addEventListener('resize', onFrame);
+      onFrame();
+
+      /* Cada parada da trilha se acende ao ser alcançada */
+      var stops = document.querySelectorAll('.stop');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -35% 0px' });
+        stops.forEach(function (s) { io.observe(s); });
+      } else {
+        stops.forEach(function (s) { s.classList.add('seen'); });
+      }
+
+      /* Respiração 4-7-8: o texto acompanha o círculo e só roda quando está na tela */
+      var label = document.getElementById('fase');
+      var orb = document.querySelector('.orb');
+      var box = document.querySelector('.breath');
+      if (!label || !orb || !box) return;
+      if (reduce) { label.textContent = 'Respire'; return; }
+
+      var fases = [['Inspire', 4], ['Segure', 7], ['Solte', 8]], i = 0, t;
+      function passo() {
+        label.textContent = fases[i][0];
+        var ms = fases[i][1] * 1000;
+        i = (i + 1) % 3;
+        t = setTimeout(passo, ms);
+      }
+      function iniciar() {
+        clearTimeout(t); i = 0;
+        orb.style.animation = 'none'; void orb.offsetWidth; orb.style.animation = '';
+        passo();
+      }
+      function pausar() {
+        clearTimeout(t);
+        orb.style.animation = 'none';
+        label.textContent = 'Respire';
+      }
+      orb.addEventListener('animationiteration', function () { clearTimeout(t); i = 0; passo(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { e[0].isIntersecting ? iniciar() : pausar(); }, { threshold: 0.6 }).observe(box);
+      } else {
+        iniciar();
+      }
+    })();
+  </script>
+</body>
+</html>

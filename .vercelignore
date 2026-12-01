@@ -1,0 +1,8 @@
+.git/
+.env
+backend/.env
+backend/data/
+test/
+work/
+output/
+README.md
